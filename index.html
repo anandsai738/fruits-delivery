@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basket & Bell — Fresh Fruit, Delivered by Bike</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bevan&family=Caveat:wght@600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#top" class="brand">
+      <span class="brand-badge">🚲</span>
+      <span class="brand-text">Basket <span class="amp">&amp;</span> Bell</span>
+    </a>
+    <nav class="main-nav">
+      <a href="#menu">Menu</a>
+      <a href="#how">How it works</a>
+      <a href="#track">Track order</a>
+      <button id="ownerBtn" class="link-btn">Shop owner</button>
+    </nav>
+    <button id="cartBtn" class="cart-btn">
+      <span class="cart-icon">🧺</span>
+      <span id="cartCount" class="cart-count">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section id="top" class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">— a one-student fruit stand, on two wheels —</p>
+    <h1 class="hero-title">Fresh fruit,<br>delivered by <span class="underline-mark">bike</span>.</h1>
+    <p class="hero-sub">I pick it, I pack it, I pedal it over. Straight to your hostel block or your family's door — same day, no middlemen.</p>
+    <div class="hero-ctas">
+      <a href="#menu" class="btn btn-primary">See today's crate</a>
+      <a href="#how" class="btn btn-ghost">How delivery works</a>
+    </div>
+  </div>
+  <div class="hero-route" aria-hidden="true">
+    <svg viewBox="0 0 600 200" class="route-svg">
+      <path id="routePath" d="M10,150 C120,20 180,180 300,90 S480,10 590,60" fill="none" stroke="#1F4D36" stroke-width="3" stroke-dasharray="10 10"/>
+      <circle cx="10" cy="150" r="7" fill="#E8722C"/>
+      <text x="4" y="175" class="route-label">shop</text>
+      <g class="bike-mark">
+        <text x="0" y="0" font-size="26">🚲</text>
+      </g>
+      <circle cx="590" cy="60" r="7" fill="#1F4D36"/>
+      <text x="560" y="45" class="route-label">you</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ================= ABOUT STRIP ================= -->
+<section class="about-strip">
+  <div class="about-item">
+    <span class="about-num">01</span>
+    <p>Order online — pick your fruit, your quantity, your delivery slot.</p>
+  </div>
+  <div class="about-item">
+    <span class="about-num">02</span>
+    <p>I buy it fresh that morning and pack your crate by hand.</p>
+  </div>
+  <div class="about-item">
+    <span class="about-num">03</span>
+    <p>I cycle it over. Pay cash or UPI at the door.</p>
+  </div>
+</section>
+
+<!-- ================= MENU ================= -->
+<section id="menu" class="menu-section">
+  <div class="section-head">
+    <h2 class="section-title">Today's Crate</h2>
+    <p class="section-sub">Stock and prices are set by the shop owner — tap a card to add it to your basket.</p>
+  </div>
+  <div id="productGrid" class="product-grid"></div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section id="how" class="how-section">
+  <div class="section-head">
+    <h2 class="section-title">How delivery works</h2>
+  </div>
+  <div class="how-grid">
+    <div class="how-card">
+      <h3>Who I deliver to</h3>
+      <p>Students on campus and families nearby. Give me your block/hostel name or house address and I'll find you.</p>
+    </div>
+    <div class="how-card">
+      <h3>Delivery slots</h3>
+      <p>Morning round (8–10 AM) and evening round (5–7 PM). Pick whichever suits you at checkout.</p>
+    </div>
+    <div class="how-card">
+      <h3>Payment</h3>
+      <p>Cash on delivery or UPI, paid directly to me when your crate arrives at your door.</p>
+    </div>
+    <div class="how-card">
+      <h3>Tracking</h3>
+      <p>Every order gets a stamped order ID. Look it up any time under "Track order" to see where it stands.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRACK ORDER ================= -->
+<section id="track" class="track-section">
+  <div class="section-head">
+    <h2 class="section-title">Track your order</h2>
+    <p class="section-sub">Enter the phone number you ordered with.</p>
+  </div>
+  <div class="track-form">
+    <input type="tel" id="trackPhone" placeholder="Your phone number">
+    <button id="trackBtn" class="btn btn-primary">Find my orders</button>
+  </div>
+  <div id="trackResults" class="track-results"></div>
+</section>
+
+<footer class="site-footer">
+  <p>Basket &amp; Bell — a small, honest fruit stand. Every crate packed and pedalled by hand.</p>
+</footer>
+
+<!-- ================= CART DRAWER ================= -->
+<div id="overlay" class="overlay"></div>
+<aside id="cartDrawer" class="cart-drawer">
+  <div class="drawer-head">
+    <h3>Your basket</h3>
+    <button id="closeCart" class="icon-btn">✕</button>
+  </div>
+  <div id="cartItems" class="cart-items"></div>
+  <div class="cart-foot">
+    <div class="cart-total-row"><span>Total</span><span id="cartTotal">₹0</span></div>
+    <button id="checkoutBtn" class="btn btn-primary btn-block">Checkout</button>
+  </div>
+</aside>
+
+<!-- ================= CHECKOUT MODAL ================= -->
+<div id="checkoutModal" class="modal">
+  <div class="modal-card">
+    <button class="icon-btn modal-close" data-close="checkoutModal">✕</button>
+    <h3 class="modal-title">Delivery details</h3>
+    <form id="checkoutForm" class="form">
+      <label>Full name<input required type="text" id="custName"></label>
+      <label>Phone number<input required type="tel" id="custPhone"></label>
+      <label>I am a<select id="custType">
+          <option value="Student">Student</option>
+          <option value="Family">Family / resident</option>
+        </select></label>
+      <label>Hostel / block or house address<textarea required id="custAddress" rows="2"></textarea></label>
+      <label>Delivery slot<select id="custSlot">
+          <option value="Morning (8–10 AM)">Morning (8–10 AM)</option>
+          <option value="Evening (5–7 PM)">Evening (5–7 PM)</option>
+        </select></label>
+      <label>Payment<select id="custPayment">
+          <option value="Cash on delivery">Cash on delivery</option>
+          <option value="UPI on delivery">UPI on delivery</option>
+        </select></label>
+      <label>Note for the delivery (optional)<input type="text" id="custNote" placeholder="e.g. call when you arrive"></label>
+      <div class="modal-total-row"><span>Total</span><span id="modalTotal">₹0</span></div>
+      <button type="submit" class="btn btn-primary btn-block">Place order</button>
+    </form>
+  </div>
+</div>
+
+<!-- ================= CONFIRMATION MODAL ================= -->
+<div id="confirmModal" class="modal">
+  <div class="modal-card confirm-card">
+    <button class="icon-btn modal-close" data-close="confirmModal">✕</button>
+    <div class="stamp" id="confirmStamp">
+      <span class="stamp-ring">
+        <span class="stamp-text">ORDER<br>PLACED</span>
+      </span>
+    </div>
+    <h3 class="modal-title">Your crate is booked!</h3>
+    <p id="confirmId" class="confirm-id"></p>
+    <p class="confirm-note">Save this ID — you can look it up any time under "Track order".</p>
+    <button class="btn btn-primary btn-block" data-close="confirmModal">Done</button>
+  </div>
+</div>
+
+<!-- ================= OWNER LOGIN MODAL ================= -->
+<div id="ownerLoginModal" class="modal">
+  <div class="modal-card">
+    <button class="icon-btn modal-close" data-close="ownerLoginModal">✕</button>
+    <h3 class="modal-title">Shop owner login</h3>
+    <form id="ownerLoginForm" class="form">
+      <label>Password<input required type="password" id="ownerPassword"></label>
+      <p class="form-hint">Default password: <code>freshbike</code> — change it in app.js.</p>
+      <button type="submit" class="btn btn-primary btn-block">Log in</button>
+    </form>
+  </div>
+</div>
+
+<!-- ================= OWNER DASHBOARD MODAL ================= -->
+<div id="ownerDashModal" class="modal">
+  <div class="modal-card dash-card">
+    <button class="icon-btn modal-close" data-close="ownerDashModal">✕</button>
+    <h3 class="modal-title">Owner dashboard</h3>
+    <div class="dash-tabs">
+      <button class="dash-tab active" data-tab="orders">Orders</button>
+      <button class="dash-tab" data-tab="stock">Stock &amp; prices</button>
+    </div>
+
+    <div id="dashOrders" class="dash-panel">
+      <div id="ownerOrders" class="owner-orders"></div>
+    </div>
+
+    <div id="dashStock" class="dash-panel" style="display:none;">
+      <div id="ownerStock" class="owner-stock"></div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
